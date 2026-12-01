@@ -1,0 +1,8 @@
+# Dataset de linhas anotado no VIA (versão 2). Usado no treino da v17.
+# 'path' é relativo a data/datasets/line_detection (resolvido pelo train.py).
+path: vgg_v2
+train: images/train
+val: images/val
+
+names:
+  0: linha_de_texto

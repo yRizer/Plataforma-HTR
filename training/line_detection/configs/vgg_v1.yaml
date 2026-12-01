@@ -1,0 +1,7 @@
+# Dataset de linhas anotado no VIA (versão 1).
+path: vgg_v1
+train: images/train
+val: images/val
+
+names:
+  0: linha_de_texto

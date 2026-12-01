@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htr-pipeline"
+version = "0.1.0"
+description = "Orquestrador do pipeline HTR: modo sequencial (um processo) ou paralelo (workers via Redis) e API HTTP."
+requires-python = ">=3.10"
+dependencies = [
+    "htr-common[redis,pdf]",
+    "htr-preprocessing",
+]
+
+[project.optional-dependencies]
+# O modo sequencial carrega os modelos no próprio processo.
+sequential = ["htr-line-detection", "htr-transcription"]
+api = ["fastapi", "uvicorn[standard]", "python-multipart"]
+
+[tool.setuptools.packages.find]
+include = ["htr_pipeline*"]
