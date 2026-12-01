@@ -1,0 +1,10 @@
+# Caminho absoluto da pasta raiz do seu dataset no Docker
+path: /workspaces/Transcricao HTR/labels_yolo_seg
+
+# Subpastas de imagens (o YOLO vai procurar os .txt automaticamente na pasta 'labels')
+train: /workspaces/Transcrição HTR/yolo_dataset/VGG Dataset V2/images/train
+val: /workspaces/Transcrição HTR/yolo_dataset/VGG Dataset V2/images/val
+
+# Configuração das Classes (Temos apenas 1 classe: a linha de texto)
+names:
+  0: linha_de_texto

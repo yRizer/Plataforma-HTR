@@ -1,0 +1,13 @@
+opencv-python-headless
+numpy
+tqdm
+PyMuPDF
+surya-ocr
+pillow
+pandas
+lxml
+evaluate
+jiwer
+transformers
+torch
+scikit-learn

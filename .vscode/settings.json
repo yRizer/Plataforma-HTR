@@ -1,0 +1,14 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv_win/Scripts/python.exe",
+    "python.linting.enabled": true,
+    "python.formatting.provider": "black",
+    "files.exclude": {
+        "**/workspaces/Transcrição HTR/Training Data/Datasets/Output/images": true,
+        "**/workspaces/Transcrição HTR/Training Data/Datasets/Output/labels_yolo_seg": true
+    },
+    "files.watcherExclude": {
+        "**/workspaces/Transcrição HTR/Training Data/Datasets/Output/images/**": true,
+        "**/workspaces/Transcrição HTR/Training Data/Datasets/Output/labels_yolo_seg/**": true
+    },
+    "remote.autoForwardPortsFallback": 0
+}

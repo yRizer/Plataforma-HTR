@@ -1,0 +1,50 @@
+# --- Ambientes ---
+.venv/
+.venv_win/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Segredos / configuração local ---
+.env
+*.local.json
+
+# --- Dados, modelos e saídas (versionar com DVC ou backup, nunca com git) ---
+data/*
+!data/README.md
+experiments/
+_remover_fase2/
+runs/
+cache/
+*.pt
+*.pth
+*.ts
+*.safetensors
+*.bin
+*.onnx
+
+# --- Imagens e documentos soltos ---
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.tif
+*.tiff
+
+# --- Pastas legadas (antes da reestruturação) ---
+Images/
+Training Data/
+Resultados YOLO/
+input_imagens/
+models/
+resultado_final/
+resultados/
+resultados_otimizados/
+yolo_dataset/
+
+# --- Editor / SO ---
+.DS_Store
+Thumbs.db
