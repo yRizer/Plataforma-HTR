@@ -1,0 +1,10 @@
+# O contexto de build é a raiz do repositório: nunca enviar dados, modelos ou venvs para o daemon.
+data/
+_remover_fase2/
+.venv/
+.venv_win/
+.git/
+**/__pycache__/
+**/*.egg-info/
+*.pt
+*.safetensors

@@ -1,13 +1,15 @@
 {
-    "name": "Existing Dockerfile",
+    "name": "HTR Platform (GPU)",
     "build": {
         "context": "..",
-        "dockerfile": "../Dockerfile"
+        "dockerfile": "Dockerfile"
     },
     "runArgs": [
         "--gpus",
         "all",
-        "--shm-size=8g"
+        "--shm-size=8g",
+        "--name",
+        "htr-dev"
     ],
     "features": {
         "ghcr.io/devcontainers/features/nvidia-cuda:1": {
