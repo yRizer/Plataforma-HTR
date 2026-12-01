@@ -3,6 +3,9 @@
 FROM python:3.11-slim
 
 WORKDIR /app
+# Versões fixadas e validadas (ver constraints.txt na raiz)
+COPY constraints.txt /app/constraints.txt
+ENV PIP_CONSTRAINT=/app/constraints.txt PIP_ROOT_USER_ACTION=ignore
 COPY libs/htr_common /app/libs/htr_common
 RUN pip install --no-cache-dir "/app/libs/htr_common[pdf]"
 COPY services/preprocessing /app/services/preprocessing

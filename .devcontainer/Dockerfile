@@ -1,7 +1,11 @@
 # Ambiente de desenvolvimento (devcontainer) com GPU: roda todos os serviços e o treino.
-FROM pytorch/pytorch:2.4.0-cuda12.1-cudnn9-runtime
+# Mesma versão de torch/CUDA do container validado (ver constraints.txt).
+FROM pytorch/pytorch:2.10.0-cuda12.8-cudnn9-runtime
 
-RUN python -m pip install --upgrade pip setuptools wheel
+# Esta imagem usa o Python 3.12 do Ubuntu 24.04 (sem conda), que bloqueia `pip install` global
+# (PEP 668). Num container dedicado isso é seguro de liberar; o torch já vem instalado nele.
+ENV PIP_BREAK_SYSTEM_PACKAGES=1 \
+    PIP_ROOT_USER_ACTION=ignore
 
 # Poppler para PDF e bibliotecas gráficas para o OpenCV
 RUN apt-get update && apt-get install -y \

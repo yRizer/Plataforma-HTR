@@ -11,11 +11,6 @@
         "--name",
         "htr-dev"
     ],
-    "features": {
-        "ghcr.io/devcontainers/features/nvidia-cuda:1": {
-            "version": "12.1"
-        }
-    },
     "postCreateCommand": "bash .devcontainer/post-create.sh",
     "customizations": {
         "vscode": {

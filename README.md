@@ -29,8 +29,10 @@ Cada serviço tem `pyproject.toml` e `Dockerfile` próprios e pode rodar sozinho
 
 ## Instalação (devcontainer)
 
-O devcontainer instala tudo em modo editável (`requirements-dev.txt`) no Python do container,
-que é o mesmo que o site chama via `docker exec`. Fora do container:
+O devcontainer (`pytorch/pytorch:2.10.0-cuda12.8-cudnn9-runtime`, container `htr-dev`) instala tudo
+em modo editável (`requirements-dev.txt`) no Python do container, que é o mesmo que o site chama via
+`docker exec`. As versões validadas de torch, transformers, ultralytics etc. ficam fixadas em
+[constraints.txt](constraints.txt) e valem também para os Dockerfiles dos serviços. Fora do container:
 
 ```bash
 pip install -r requirements-dev.txt
