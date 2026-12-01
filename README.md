@@ -23,7 +23,6 @@ PDF/imagem ─► preprocessing ─► line_detection ─► transcription ─�
 | `services/rag/` | Ingestão no pgvector (usando as revisões do site) e agente de pesquisa |
 | `training/` | Geração de datasets e treino do YOLO e do TrOCR (jobs sob demanda, não serviços) |
 | `data/` | Datasets, modelos, entrada/saída do pipeline (fora do git) — ver [data/README.md](data/README.md) |
-| `_remover_fase2/` | Itens marcados para apagar depois da validação (fora do git) |
 
 Cada serviço tem `pyproject.toml` e `Dockerfile` próprios e pode rodar sozinho.
 
