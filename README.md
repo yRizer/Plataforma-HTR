@@ -2,7 +2,7 @@
 
 Reconhecimento de texto manuscrito em documentos históricos: detecção de linhas (YOLO),
 transcrição (TrOCR) e pesquisa no acervo transcrito (RAG com pgvector + Ollama).
-Integra com o **Site Transcrição HTR** (revisão humana das linhas) — ver [docs/integracao-site.md](docs/integracao-site.md).
+Integra com o **[Site Transcrição HTR](https://github.com/yRizer/Site-Transcricao-HTR)** (revisão humana das linhas) — ver [docs/integracao-site.md](docs/integracao-site.md).
 
 ```
 PDF/imagem ─► preprocessing ─► line_detection ─► transcription ─► data/pipeline/output ─► site (revisão)
