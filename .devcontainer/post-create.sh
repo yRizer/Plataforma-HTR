@@ -1,13 +1,14 @@
 #!/bin/bash
 set -e
 
-echo "🐳 Criando ambiente virtual..."
-cd /workspaces/Transcrição\ HTR
-python -m venv .venv
+cd "/workspaces/Transcrição HTR"
 
-echo "📦 Instalando dependências..."
-.venv/bin/pip install --upgrade pip setuptools wheel
-.venv/bin/pip install -q -r requirements.txt
+# Instala no Python do sistema do container (é o que o site usa via `docker exec ... python`).
+echo "📦 Instalando os serviços em modo editável..."
+python -m pip install -r requirements-dev.txt
+
+# Caminho ASCII para o projeto (evita problemas com o 'ç' ao chamar de fora do container).
+ln -sfn "/workspaces/Transcrição HTR" /tmp/ws
 
 echo "✅ Ambiente pronto!"
-.venv/bin/python --version
+python --version

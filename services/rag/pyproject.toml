@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htr-rag"
+version = "0.1.0"
+description = "Ingestão das transcrições no pgvector e agente de pesquisa (LangGraph + Ollama)."
+requires-python = ">=3.10"
+dependencies = [
+    "htr-common[redis]",
+    "langchain-core",
+    "langchain-text-splitters",
+    "langchain-huggingface",
+    "langchain-postgres",
+    "langchain-ollama",
+    "langgraph",
+    "psycopg[binary]",
+    "sentence-transformers",
+]
+
+[tool.setuptools.packages.find]
+include = ["htr_rag*"]

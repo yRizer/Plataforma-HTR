@@ -1,0 +1,7 @@
+# Dataset gerado do PAGE-XML do Treino Inicial (pagexml_to_yolo.py).
+path: pagexml
+train: images/train
+val: images/val
+
+names:
+  0: linha_de_texto

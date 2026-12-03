@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htr-line-detection"
+version = "0.1.0"
+description = "Serviço de detecção e recorte de linhas manuscritas (YOLO segmentação)."
+requires-python = ">=3.10"
+dependencies = [
+    "htr-common[redis]",
+    "ultralytics",
+    "opencv-python-headless",
+    "numpy",
+]
+
+[tool.setuptools.packages.find]
+include = ["htr_line_detection*"]

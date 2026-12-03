@@ -1,0 +1,123 @@
+# Plataforma HTR com Docker Compose.
+#
+#   Modo normal (sequencial, uma GPU):
+#       docker compose up -d pipeline-api
+#
+#   Modo paralelo (YOLO e TrOCR em workers separados, ligados pelo Redis):
+#       HTR_MODE=parallel docker compose --profile parallel up -d
+#       (escale com: docker compose --profile parallel up -d --scale transcription-worker=2)
+#
+#   RAG (pgvector + Ollama):
+#       docker compose --profile rag up -d
+#       docker compose --profile rag run --rm rag chat
+#
+# Todos os serviços enxergam ./data em /data (mesmo contrato de pastas do site).
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+x-common: &common
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - ./data:/data
+    - hf-cache:/root/.cache/huggingface
+  restart: unless-stopped
+
+services:
+  pipeline-api:
+    <<: [*common, *gpu]
+    build: { context: ., dockerfile: services/orchestrator/Dockerfile }
+    environment:
+      HTR_MODE: ${HTR_MODE:-sequential}
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8100:8100"
+
+  # ---------- modo paralelo ----------
+  redis:
+    image: redis:7-alpine
+    profiles: [parallel]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6380:6379" # 6380 no host para não colidir com outros Redis locais
+    restart: unless-stopped
+
+  line-detection-worker:
+    <<: [*common, *gpu]
+    profiles: [parallel]
+    build: { context: ., dockerfile: services/line_detection/Dockerfile }
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on: [redis]
+
+  transcription-worker:
+    <<: [*common, *gpu]
+    profiles: [parallel]
+    build: { context: ., dockerfile: services/transcription/Dockerfile }
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on: [redis]
+
+  # ---------- pré-processamento (sob demanda) ----------
+  preprocessing:
+    <<: *common
+    profiles: [tools]
+    build: { context: ., dockerfile: services/preprocessing/Dockerfile }
+    restart: "no"
+
+  # ---------- RAG ----------
+  pgvector:
+    image: pgvector/pgvector:pg16
+    profiles: [rag]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: vectordb
+    volumes:
+      - pgvector-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    restart: unless-stopped
+
+  ollama:
+    <<: *gpu
+    image: ollama/ollama
+    profiles: [rag]
+    volumes:
+      - ollama-data:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+  rag:
+    <<: [*common, *gpu]
+    profiles: [rag]
+    build: { context: ., dockerfile: services/rag/Dockerfile }
+    environment:
+      PGVECTOR_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-}@pgvector:5432/vectordb
+      OLLAMA_BASE_URL: http://ollama:11434
+      REDIS_URL: redis://redis:6379/0
+      SITE_DB_PATH: /site/db.json
+    volumes:
+      - ./data:/data
+      - hf-cache:/root/.cache/huggingface
+      - "../Site Transcrição HTR/backend:/site:ro"
+    depends_on: [pgvector, ollama]
+    restart: "no"
+    command: ["--help"]
+
+volumes:
+  hf-cache:
+  redis-data:
+  pgvector-data:
+  ollama-data:

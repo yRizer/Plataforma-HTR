@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htr-common"
+version = "0.1.0"
+description = "Código compartilhado da plataforma HTR: configuração, contrato de dados, geometria, PAGE-XML e fila."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "opencv-python-headless",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+pdf = ["PyMuPDF"]
+pagexml = ["lxml"]
+redis = ["redis>=5"]
+
+[tool.setuptools.packages.find]
+include = ["htr_common*"]

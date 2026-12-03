@@ -1,0 +1,8 @@
+# Dependências extras dos scripts de treino (além de htr-common, ultralytics e transformers).
+pandas
+lxml
+tqdm
+pyyaml
+evaluate
+jiwer
+accelerate

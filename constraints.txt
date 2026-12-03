@@ -1,0 +1,26 @@
+# Versões validadas no container htr-dev (RTX 3060, driver 621.14) em 2026-12-01.
+# Aplicadas pelo requirements-dev.txt e pelos Dockerfiles (PIP_CONSTRAINT).
+# Para atualizar: mude aqui, reconstrua e rode o pipeline numa página de referência.
+
+# Já vêm na imagem base pytorch/pytorch:2.10.0-cuda12.8-cudnn9-runtime
+torch==2.10.0
+torchvision==0.25.0
+
+# Modelos
+transformers==5.2.0
+tokenizers==0.22.2
+safetensors==0.7.0
+huggingface_hub==1.5.0
+accelerate==1.12.0
+ultralytics==8.4.21
+
+# Numéricos / imagem
+numpy==2.4.2
+pillow==10.4.0
+PyMuPDF==1.27.1
+
+# Treino
+pandas==3.0.1
+evaluate==0.4.6
+jiwer==4.0.0
+lxml==6.0.2

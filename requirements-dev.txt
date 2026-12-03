@@ -1,0 +1,10 @@
+# Ambiente de desenvolvimento completo (devcontainer): todos os serviços em modo editável + treino.
+# Cada serviço também tem as próprias dependências no seu pyproject.toml / Dockerfile.
+-c constraints.txt
+-e libs/htr_common[pdf,pagexml,redis]
+-e services/preprocessing
+-e services/line_detection
+-e services/transcription
+-e services/orchestrator[sequential,api]
+-e services/rag
+-r training/requirements.txt
